@@ -85,3 +85,26 @@ still on-topic throughout, and the "last slice" frame is explicit.
 - Local run: `python3 main.py` twice → `/output/entry.txt` byte-identical
   both runs, matches `entry.txt`, 122 bytes / 122 chars, single line,
   no trailing newline. Deterministic.
+
+## Fix v2 → v2-fixed (2026-12-06, revision builder)
+
+v2 submission `01a24ae0` FAILED grading live: "execution 1: the program
+exited with code 1". Root cause (diagnosed + reproduced by coordinator):
+main.py wrote entry.txt twice — (1) to hardcoded "/output" (guarded by
+try/except OSError), (2) to entry.txt next to the script (UNGUARDED,
+line 26). The grader runs as uid 65534 on a read-only FS, so write (2)
+raised an uncaught PermissionError/OSError → exit 1. Secondary bug:
+main.py ignored MAKEFUN_OUTPUT_DIR (hardcoded "/output"). v1 has no
+such bug (finished / error null).
+
+Fix (entry text UNCHANGED — C13, 122 bytes, still the pairwise winner
+24/25 vs v1 21/25):
+- Removed the second write to the script directory entirely.
+- out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"); makedirs +
+  single write of entry.txt to that dir only.
+- Stdlib only, deterministic, no network.
+
+Grader-style verification (uid 65534, script dir read-only, foreign cwd):
+`setpriv --reuid=65534 --regid=65534 --clear-groups env
+MAKEFUN_OUTPUT_DIR=<dir-out> python3 -P -s <path>/main.py` → exit 0,
+entry.txt in dir-out byte-identical 122 bytes, identical across 2 runs.
