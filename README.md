@@ -1,5 +1,8 @@
 # last-slice-one-line-20261206-v2
 
+[![make.fun](https://make.fun/badge/u-adzinsyariif-last-slice-one-line-12be72c5.svg)](https://make.fun/bounty/u-adzinsyariif-last-slice-one-line-12be72c5)
+[![rank](https://make.fun/badge/u-adzinsyariif-last-slice-one-line-12be72c5/freysiatiara/last-slice-one-line-20261206-v2/rank.svg)](https://make.fun/bounty/u-adzinsyariif-last-slice-one-line-12be72c5)
+[![reward](https://make.fun/badge/u-adzinsyariif-last-slice-one-line-12be72c5/freysiatiara/last-slice-one-line-20261206-v2/reward.svg)](https://make.fun/bounty/u-adzinsyariif-last-slice-one-line-12be72c5)
 [![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/u-adzinsyariif-last-slice-one-line-12be72c5)
 [![competition](https://img.shields.io/badge/competition-u--adzinsyariif--last--slice--one--line--12be72c5-lightgrey)](https://make.fun/bounty/u-adzinsyariif-last-slice-one-line-12be72c5)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
